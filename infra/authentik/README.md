@@ -19,8 +19,9 @@ somewhere safe. After login, change the password and rotate the token under
 ## Blueprints
 
 Files under `blueprints/` are mounted into `/blueprints/custom/` on the worker
-and applied automatically on every startup. They are idempotent and version-pinned
-to Authentik **2026.2.2**.
+and applied automatically on every startup. They are idempotent. They were written
+against Authentik **2026.2.2**; the image is now **2026.11.0**, and a fresh install
+on that version has not been re-tested.
 
 - `00-admin.yaml.template` — admin user + bootstrap API token
 - `10-outpost-caddy.yaml.template` — proxy provider + application + outpost
@@ -40,7 +41,9 @@ Authentik connects to `postgres-shared` (DB `authentik`, owner role
 Blueprints are version-coupled. Before bumping the image tag in
 `docker-compose.yml.template`:
 
-1. Read the Authentik release notes for any blueprint schema changes.
+1. Read the Authentik release notes for any blueprint schema changes. Upgrade one
+   major release at a time (latest patch of each), and dump the database first:
+   downgrades are not supported.
 2. Bump both `server` and `worker` to the same tag — they share state.
 3. Authentik runs DB migrations on startup; the worker holds an advisory lock.
    `docker compose logs -f server worker` until both report `Booted`.
