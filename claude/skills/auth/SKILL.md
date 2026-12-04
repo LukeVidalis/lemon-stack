@@ -59,6 +59,8 @@ http://myservice.{{DOMAIN}} {
 }
 ```
 
+**Also give the host its own provider**: add it to `STATIC_APPS` in `admin-ui` `api/src/setup.js` (admins-only provider + application, created when admin-ui deploys). A protected host without its own forward_domain provider is served by an arbitrary provider on each request, so which access bindings apply is random.
+
 ## Services without SSO (own auth)
 
 These have no `import authentik` in their Caddy blocks:
